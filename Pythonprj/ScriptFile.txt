@@ -1,0 +1,100 @@
+MySQL Shell 8.0.43
+
+Copyright (c) 2016, 2025, Oracle and/or its affiliates.
+Oracle is a registered trademark of Oracle Corporation and/or its affiliates.
+Other names may be trademarks of their respective owners.
+
+Type '\help' or '\?' for help; '\quit' to exit.
+ MySQL  JS > \sql
+Switching to SQL mode... Commands end with ;
+ MySQL  SQL > show databases
+ERROR: Not connected.
+           -> connect root/SYSTEM
+           -> ;
+ERROR: Not connected.
+ MySQL  SQL > shoq user
+ERROR: Not connected.
+           -> \connect root@localhost
+           -> ;
+ERROR: Not connected.
+ERROR: Unknown command '\c'
+           -> \connect root@localhost;
+ERROR: Not connected.
+Creating a session to 'root@localhost;'
+Please provide the password for 'root@localhost;':
+MySQL Error 2005: No such host is known 'localhost;'
+ MySQL  SQL > \connect root@localhost
+Creating a session to 'root@localhost'
+Please provide the password for 'root@localhost': ******
+Save password for 'root@localhost'? [Y]es/[N]o/Ne[v]er (default No): y
+Fetching global names for auto-completion... Press ^C to stop.
+Your MySQL connection id is 8 (X protocol)
+Server version: 8.0.42 MySQL Community Server - GPL
+No default schema selected; type \use <schema> to set one.
+ MySQL  localhost:33060+ ssl  SQL > SHOW DATABASES;
++--------------------+
+| Database           |
++--------------------+
+| expense_db         |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| world              |
++--------------------+
+7 rows in set (0.0099 sec)
+ MySQL  localhost:33060+ ssl  SQL > create database expense_tracker;
+Query OK, 1 row affected (0.0194 sec)
+ MySQL  localhost:33060+ ssl  SQL > use expense_tracker;
+Default schema set to `expense_tracker`.
+Fetching global names, object names from `expense_tracker` for auto-completion... Press ^C to stop.
+ MySQL  localhost:33060+ ssl  expense_tracker  SQL > show databases;
++--------------------+
+| Database           |
++--------------------+
+| expense_db         |
+| expense_tracker    |
+| information_schema |
+| mysql              |
+| performance_schema |
+| sakila             |
+| sys                |
+| world              |
++--------------------+
+8 rows in set (0.0012 sec)
+ MySQL  localhost:33060+ ssl  expense_tracker  SQL > use expense_tracker;
+Default schema set to `expense_tracker`.
+Fetching global names, object names from `expense_tracker` for auto-completion... Press ^C to stop.
+ MySQL  localhost:33060+ ssl  expense_tracker  SQL > create table transactions(CREATE TABLE transactions (
+                                                  ->     id INT AUTO_INCREMENT PRIMARY KEY,
+                                                  ->     date DATE,
+                                                  ->     category VARCHAR(100),
+                                                  ->     amount DECIMAL(10,2),
+                                                  ->     type ENUM('Income','Expense'),
+                                                  ->     note VARCHAR(255)
+                                                  -> );
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near 'CREATE TABLE transactions (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    date DATE' at line 1
+ MySQL  localhost:33060+ ssl  expense_tracker  SQL > CREATE TABLE transactions (
+                                                  ->     id INT AUTO_INCREMENT PRIMARY KEY,
+                                                  ->     date DATE,
+                                                  ->     category VARCHAR(100),
+                                                  ->     amount DECIMAL(10,2),
+                                                  ->     type ENUM('Income','Expense'),
+                                                  ->     note VARCHAR(255)
+                                                  -> );
+ERROR: 1064: You have an error in your SQL syntax; check the manual that corresponds to your MySQL server version for the right syntax to use near '(255)
+)' at line 7
+ MySQL  localhost:33060+ ssl  expense_tracker  SQL > ^C
+ MySQL  localhost:33060+ ssl  expense_tracker  SQL > CREATE TABLE transactions (
+                                                  ->     id INT AUTO_INCREMENT PRIMARY KEY,
+                                                  ->     date DATE,
+                                                  ->     category VARCHAR(100),
+                                                  ->     amount DECIMAL(10,2),
+                                                  ->     type ENUM('Income','Expense'),
+                                                  ->     note VARCHAR(255)
+                                                  -> );
+Query OK, 0 rows affected (0.0421 sec)
+ MySQL  localhost:33060+ ssl  expense_tracker  SQL >
